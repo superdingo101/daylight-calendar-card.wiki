@@ -29,6 +29,8 @@ week_days: [1, 2, 3, 4, 5]
 - Click the day header to create a new event on that day
 - Click an event to open details
 
+![image](https://github.com/user-attachments/assets/5afbd7f5-5218-4b4d-b7f8-0272854418aa)
+
 ### Week Standard (Schedule) View
 
 Timeline layout with hourly slots and day columns.
@@ -44,6 +46,8 @@ week_days: [1, 2, 3, 4, 5]
 - Click a time slot to create an event at that time
 - Click a day header to create an event for that day
 - Click an event to open details
+
+![image](https://github.com/user-attachments/assets/d5c3ac1c-7da5-423d-88a9-d3cccbb54953)
 
 ## Rolling Days Mode
 
