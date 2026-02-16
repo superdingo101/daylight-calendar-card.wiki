@@ -12,8 +12,8 @@ Welcome to the Skylight Calendar Card documentation.
 ## Documentation by topic
 
 ### Getting Started
-- [Installation](Installation.md)
-- [Configuration](Configuration.md)
+- [Installation](Installation)
+- [Configuration](Configuration)
 
 ### Using the Card
 - [Views & Navigation](Views-and-Navigation.md)
