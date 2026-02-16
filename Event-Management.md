@@ -14,4 +14,4 @@ readonly_calendars:
 
 ## Important integration note
 
-Some integrations (notably Google Calendar in Home Assistant) have limitations for editing/deleting through Home Assistant APIs. If edit/delete actions are unavailable, use the integration's native app/site.
+Some integrations have limitations for editing/deleting through Home Assistant APIs. If edit/delete actions are unavailable, use the integration's native app/site.
