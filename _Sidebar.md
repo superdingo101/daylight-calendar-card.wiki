@@ -1,17 +1,17 @@
 # Wiki
 
 ## Getting Started
-- [Home](Home.md)
-- [Installation](Installation.md)
-- [Configuration](Configuration.md)
+- [Home](Home)
+- [Installation](Installation)
+- [Configuration](Configuration)
 
 ## Usage
-- [Views & Navigation](Views-and-Navigation.md)
-- [Event Management](Event-Management.md)
+- [Views & Navigation](Views-and-Navigation)
+- [Event Management](Event-Management)
 
 ## Support
-- [Troubleshooting](Troubleshooting.md)
-- [Compatibility with Card Mod](Compatibility-with-Card-Mod.md)
+- [Troubleshooting](Troubleshooting)
+- [Compatibility with Card Mod](Compatibility-with-Card-Mod)
 
 ## Project
-- [Development](Development.md)
+- [Development](Development)
