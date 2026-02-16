@@ -16,10 +16,10 @@ Welcome to the Skylight Calendar Card documentation.
 - [Configuration](Configuration)
 
 ### Using the Card
-- [Views & Navigation](Views-and-Navigation.md)
-- [Event Management](Event-Management.md)
+- [Views & Navigation](Views-and-Navigation)
+- [Event Management](Event-Management)
 
 ### Help & Maintenance
-- [Troubleshooting](Troubleshooting.md)
-- [Compatibility with Card Mod](Compatibility-with-Card-Mod.md)
-- [Development](Development.md)
+- [Troubleshooting](Troubleshooting)
+- [Compatibility with Card Mod](Compatibility-with-Card-Mod)
+- [Development](Development)
