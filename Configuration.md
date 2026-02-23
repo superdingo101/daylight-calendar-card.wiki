@@ -18,11 +18,16 @@ entities:
   - calendar.personal
   - calendar.work
   - calendar.family
+  - calendar.holidays_in_united_states
 view_mode: month
 default_view: week-standard
 first_day_of_week: 0
 show_week_numbers: false
 compact_header: false
+calendar_names:
+  calendar.holidays_in_united_states: Holidays
+readonly_calendars:
+  - calendar.holidays_in_united_states
 colors:
   calendar.personal: '#FF6B6B'
   calendar.work: '#4ECDC4'
@@ -35,6 +40,7 @@ colors:
 |--------|------|---------|-------------|
 | `title` | string | `'Family Calendar'` | Card title displayed in header |
 | `entities` | list | **Required** | List of calendar entity IDs |
+| `calendar_names` | map | auto | Custom name map for each calendar entry |
 | `view_mode` | string | `'month'` | View mode: `'month'`, `'week-compact'`, or `'week-standard'` |
 | `default_view` | string | `null` | Initial view mode on load (overrides `view_mode`) |
 | `header_color` | string | `'var(--primary-color)'` | Custom header background (solid color or gradient) |
