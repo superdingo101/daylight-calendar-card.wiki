@@ -65,6 +65,11 @@ colors:
 | `colors` | map | auto | Custom colors for each calendar entity |
 | `language` | string | `en` | Language for strings |
 | `locale` | string | `en-US` | Optional locale; falls back to language/Home Assistant settings |
+| `background_transparent` | boolean | `false` | Set calendar background to transparent |
+| `background_image_url` | string | [] | Online URLs or HA local media path |
+| `background_image_size` | string | `cover` | Any valid css for background-size, incl: cover (default); contain; auto; 100% 100%; 120px auto |
+| `background_image_position` | string | `center` | Any valid background-position value, incl: center (default); top, bottom, left, right; top left, center right; 50% 25%; 20px 40px |
+| `background_image_repeat` | string | `no-repeat` | Any valid background_image_repeat value, incl: no-repeat (default); repeat; repeat-x; repeat-y; space; round |
 
 ## Features in detail: appearance and colors
 
@@ -110,3 +115,24 @@ header_color: 'var(--accent-color)'
 header_color: 'var(--card-background-color)'
 header_color: 'var(--primary-color)'
 ```
+
+### Background customization (transparent or image)
+
+You can make the calendar background transparent, or set a background image URL that applies across month, week, and schedule views:
+
+```yaml
+type: custom:skylight-calendar-card
+entities:
+  - calendar.family
+background_transparent: true
+# or use an image instead:
+# background_image_url: https://example.com/your-photo.jpg
+# background_image_size: cover
+# background_image_position: center
+# background_image_repeat: no-repeat
+```
+
+`background_image_url` supports:
+- Online images (for example `https://...`)
+- Home Assistant local media paths (for example `/media/local/family/photo.jpg`)
+- Home Assistant media-source local URIs (for example `media-source://media_source/local/family/photo.jpg`)
