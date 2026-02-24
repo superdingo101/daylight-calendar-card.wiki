@@ -70,6 +70,7 @@ colors:
 | `background_image_size` | string | `cover` | Any valid css for background-size, incl: cover (default); contain; auto; 100% 100%; 120px auto |
 | `background_image_position` | string | `center` | Any valid background-position value, incl: center (default); top, bottom, left, right; top left, center right; 50% 25%; 20px 40px |
 | `background_image_repeat` | string | `no-repeat` | Any valid background_image_repeat value, incl: no-repeat (default); repeat; repeat-x; repeat-y; space; round |
+| use_24hr_schedule | Boolean | `false` | Use 24 hr notation in schedule view|
 
 ## Features in detail: appearance and colors
 
