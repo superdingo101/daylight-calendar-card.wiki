@@ -19,11 +19,13 @@ entities:
   - calendar.work
   - calendar.family
   - calendar.holidays_in_united_states
-view_mode: month
 default_view: week-standard
+week_start_hour: 8
+week_end_hour: 21
 first_day_of_week: 0
 show_week_numbers: false
-compact_header: false
+compact_header: true
+compact_height: true
 calendar_names:
   calendar.holidays_in_united_states: Holidays
 readonly_calendars:
@@ -41,8 +43,7 @@ colors:
 | `title` | string | `'Family Calendar'` | Card title displayed in header |
 | `entities` | list | **Required** | List of calendar entity IDs |
 | `calendar_names` | map | auto | Custom name map for each calendar entry |
-| `view_mode` | string | `'month'` | View mode: `'month'`, `'week-compact'`, or `'week-standard'` |
-| `default_view` | string | `null` | Initial view mode on load (overrides `view_mode`) |
+| `default_view` | string | `null` | Initial view mode on load: `'month'`, `'week-compact'`, or `'week-standard'` |
 | `header_color` | string | `'var(--primary-color)'` | Custom header background (solid color or gradient) |
 | `first_day_of_week` | integer | `0` | First day of week (`0 = Sunday`, `1 = Monday`, etc.) |
 | `week_days` | list | `[0,1,2,3,4,5,6]` | Days to show in week views (`0=Sun`, `6=Sat`) |
