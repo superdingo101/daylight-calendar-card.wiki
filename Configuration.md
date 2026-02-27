@@ -71,7 +71,9 @@ colors:
 | `background_image_size` | string | `cover` | Any valid css for background-size, incl: cover (default); contain; auto; 100% 100%; 120px auto |
 | `background_image_position` | string | `center` | Any valid background-position value, incl: center (default); top, bottom, left, right; top left, center right; 50% 25%; 20px 40px |
 | `background_image_repeat` | string | `no-repeat` | Any valid background_image_repeat value, incl: no-repeat (default); repeat; repeat-x; repeat-y; space; round |
-| use_24hr_schedule | Boolean | `false` | Use 24 hr notation in schedule view|
+| `use_24hr_schedule` | Boolean | `false` | Use 24 hr notation in schedule view |
+| `event_font_size` | int | `11` | Size, in px, of the event font size. Applied to all views. |
+| `event_font_colors` | map | `white` | Font color applied to each calendar. Defaults to white. |
 
 ## Features in detail: appearance and colors
 
@@ -116,6 +118,29 @@ header_color: 'var(--secondary-color)'
 header_color: 'var(--accent-color)'
 header_color: 'var(--card-background-color)'
 header_color: 'var(--primary-color)'
+```
+
+### Event bubble text customization (multiple calendars)
+
+Use `event_font_size` to set event text size globally across all views and calendars.
+Use `event_font_colors` to set text color per calendar entity (defaults to white when not provided).
+ 
+```yaml
+type: custom:skylight-calendar-card
+title: Family Calendar
+entities:
+- calendar.family
+- calendar.work
+- calendar.school
+colors:
+  calendar.family: "#ef4444"
+  calendar.work: "#3b82f6"
+  calendar.school: "#10b981"
+event_font_size: 13
+event_font_colors:
+  calendar.family: "#ffffff"
+  calendar.work: "#fef3c7"
+  calendar.school: "#111827"
 ```
 
 ### Background customization (transparent or image)
