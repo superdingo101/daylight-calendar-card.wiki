@@ -75,6 +75,154 @@ colors:
 | `event_font_size` | int | `11` | Size, in px, of the event font size. Applied to all views. |
 | `event_font_colors` | map | `white` | Font color applied to each calendar. Defaults to white. |
 
+## Full Width
+To get your calendar to appear full width, you have a few options.
+* [Panel Card](https://www.home-assistant.io/dashboards/panel/)
+* [Sections](https://www.home-assistant.io/dashboards/sections/)
+
+1. Create a new dashboard
+2. Select the pencil icon to edit the dashboard
+3. Select the edit icon next to your view tab
+
+![image](https://github.com/user-attachments/assets/9322fac9-c046-4aad-afce-37ed64c396c4)
+
+4. Select the dashboard type
+
+### Panel
+Panel is the simplest to configure, and the most limiting. It will create a full-page, full-width single card of your choosing. This can be perfect for this calendar dashboard and was the view originally intended to be used. However, it can be limiting as no other information can be shown alongside.
+
+### Sections
+With some clever page layouts, you can stretch the calendar across the entire width, or create narrower columns to fit the calendar width you desire.
+
+Try adding the following to the card config if using Sections to get full width:
+```yaml
+grid_options:
+  columns: [12*column_span]
+  rows: 10
+```
+
+<details>
+  <summary>Sample Sections Configuration</summary>
+  
+  ![image](https://github.com/user-attachments/assets/282507d2-95eb-4a62-8303-f74c7ae3a45f)
+
+  Raw yaml to create this view:
+  ```yaml
+  views:
+  - type: sections
+    cards: []
+    sections:
+      - type: grid
+        cards:
+          - type: custom:clock-weather-card
+            entity: weather.openweathermap
+            sun_entity: sun.sun
+            temperature_sensor: sensor.outside_temperature_3
+            weather_icon_type: line
+            animated_icon: true
+            forecast_days: 4
+            time_format: 24
+            date_pattern: MMMM dd, yyyy
+            hide_today_section: false
+            hide_forecast_section: false
+          - type: entities
+            title: Lights
+            icon: mdi:lightbulb-on
+            entities:
+              - type: custom:fold-entity-row
+                head: light.family_room_lights
+              - type: custom:fold-entity-row
+                head:
+                  entity: light.family_room_lights
+                  type: section
+                  label: Family Room
+                entities:
+                  - entity: light.inovelli_family_room_light
+                    name: Kitchen Table Light
+                  - entity: light.inovelli_entryway_light
+                    name: Entryway Light
+                  - entity: switch.outside_lights
+                  - entity: light.wled_tv_2
+                    name: TV Backlights
+                  - entity: light.wled_couch_2
+                    name: Couch Backlights
+              - type: custom:fold-entity-row
+                head:
+                  type: section
+                  label: Kitchen
+                entities:
+                  - entity: input_boolean.kitchen_lights_group
+                    name: Kitchen Lights
+                  - entity: light.kitchen_light_7
+                    name: Play Room Light
+                  - entity: light.family_room_lights_switch
+                    name: Christmas Tree
+              - type: custom:fold-entity-row
+                head:
+                  type: section
+                  label: Outside
+                entities:
+                  - entity: switch.wemo_mini
+                    name: Backyard Lights
+                  - entity: switch.outside_christmas_lights_switch
+                    name: Outside Christmas Lights
+                  - entity: switch.patio_switch
+                  - entity: light.front_lights
+              - type: custom:fold-entity-row
+                head:
+                  type: section
+                  label: Kid's Room
+                entities:
+                  - entity: light.inovelli_kid_s_room_light
+                    name: Kid's Room Light
+        column_span: 1
+      - type: grid
+        cards:
+          - type: custom:skylight-calendar-card
+            title: ''
+            entities:
+              - calendar.redacted
+              - calendar.redacted
+              - calendar.redacted
+              - calendar.holidays_in_united_states
+            calendar_names:
+              calendar.redacted: Family
+              calendar.redacted: Kid 1
+              calendar.redacted: Kid 2
+              calendar.holidays_in_united_states: Holidays
+            rolling_weeks: 3
+            rolling_days_week_compact: 6
+            rolling_days_schedule: 6
+            show_week_numbers: false
+            first_day_of_week: 0
+            week_start_hour: 8
+            week_end_hour: 21
+            default_view: week-standard
+            compact_header: true
+            compact_height: true
+            max_events: 1000
+            language: en
+            hide_event_calendar_bubble: true
+            readonly_calendars:
+              - calendar.holidays_in_united_states
+            hide_times_for_calendars:
+              - calendar.redacted
+            show_current_time_bar: true
+            use_24hr_schedule: false
+            event_font_size: 11
+            event_font_colors:
+              calendar.redacted: '#ffffff'
+              calendar.redacted: '#fef3c7'
+              calendar.redacted: '#111827'
+            grid_options:
+              columns: 36
+              rows: 10
+        column_span: 3
+    max_columns: 4
+  ```
+
+</details>
+
 ## Features in detail: appearance and colors
 
 ### Color-coded events
