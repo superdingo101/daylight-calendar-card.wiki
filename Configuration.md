@@ -74,6 +74,8 @@ colors:
 | `use_24hr_schedule` | Boolean | `false` | Use 24 hr notation in schedule view |
 | `event_font_size` | int | `11` | Size, in px, of the event font size. Applied to all views. |
 | `event_font_colors` | map | `white` | Font color applied to each calendar. Defaults to white. |
+| `combine_calendars` | boolean | `false` | Option to combine identical events across multiple displayed calendars into a single, visually zebra-striped, group-managed event. |
+| `combine_calendars_width` | int | `12` | Customization of the visual striping width if `combine_calendars` is enabled. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
@@ -222,6 +224,48 @@ grid_options:
   ```
 
 </details>
+
+## Combined Calendar Behavior
+
+### Combining Duplicate Events Across Calendars: What It Does
+
+When multiple calendars contain the same event, enabling:
+
+```yaml
+combine_calendars: true
+```
+
+will:
+* Merge duplicates into one event bubble
+* Apply zebra striping with each calendar's color
+* Show multiple calendar icons in Week view
+* Show multiple calendar badges in the event modal
+* Allow selective editing/deleting per calendar copy
+
+### Visual Behavior
+
+#### Normal Event
+* Solid background color
+* Single calendar badge
+
+#### Combined Event
+* Diagonal zebra stripe gradient
+* Multiple calendar icons (week view)
+* Multiple calendar badges (modal view)
+* Stripe width controlled by: `combine_calendars_width`
+
+### How Duplicate Detection Works
+
+Events must match exactly on:
+* Start time
+* End time
+* Summary
+* Description
+* Location
+
+Whitespace and formatting are normalized.
+
+If any field differs, events will not combine.
 
 ## Features in detail: appearance and colors
 
