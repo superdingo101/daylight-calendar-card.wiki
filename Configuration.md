@@ -60,7 +60,7 @@ colors:
 | `show_current_time_bar` | boolean | `false` | Show a red current-time indicator line in schedule view |
 | `default_dark_mode` | boolean | `false` | Start the card in dark mode on load (legacy alias: `dark_mode`) |
 | `show_week_numbers` | boolean | `false` | Show week numbers on the left side |
-| `max_events` | integer | `100` | Maximum number of events to load |
+| `max_events` | integer | `0` | Maximum number of events to load. Defaults to 0 which is interpreted as unlimited. Note client side performance may be impacted when set to 0. |
 | `enable_event_management` | boolean | `true` | Enable event creation features |
 | `readonly_calendars` | list | `[]` | Calendar entities that should not allow modifications |
 | `colors` | map | auto | Custom colors for each calendar entity |
