@@ -355,3 +355,18 @@ background_transparent: true
 - Online images (for example `https://...`)
 - Home Assistant local media paths (for example `/media/local/family/photo.jpg`)
 - Home Assistant media-source local URIs (for example `media-source://media_source/local/family/photo.jpg`)
+
+### Calendar badge icons/photos
+ 
+Use `calendar_badge_icons` to customize each calendar's badge circle with either an MDI icon (`mdi:*`) or an image URL (including `/media/local/...`).
+ 
+```yaml
+type: custom:skylight-calendar-card
+title: Family Calendar
+entities:
+  - calendar.family
+  - calendar.work
+calendar_badge_icons:
+  calendar.family: mdi:home-heart
+  calendar.work: /media/local/work-avatar.jpg
+```
