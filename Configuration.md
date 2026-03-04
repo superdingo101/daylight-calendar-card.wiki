@@ -370,3 +370,20 @@ calendar_badge_icons:
   calendar.family: mdi:home-heart
   calendar.work: /media/local/work-avatar.jpg
 ```
+
+<details>
+  <summary>Recommended image format for calendar_badge_icons</summary>
+
+Because badge images are rendered inside a small circular container and forced to fill it with object-fit: cover, the best source image is:
+* Aspect ratio: 1:1 (square)
+* Minimum size: at least 64×64 px
+* Ideal size: 128×128 px (or 256×256 for higher-density displays)
+* Subject framing: keep the main subject centered, since edge content may be cropped in the circle.
+
+Why:
+* The main badge icon is 24x24 px in normal layout.
+* In compact inline mode it is even smaller at 20x20 px.
+* Images are stretched to badge bounds and cropped via object-fit: cover, so non-square images will lose content around edges.
+
+</details>
+
