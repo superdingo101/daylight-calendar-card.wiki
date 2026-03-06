@@ -23,7 +23,6 @@ default_view: week-standard
 week_start_hour: 8
 week_end_hour: 21
 first_day_of_week: 0
-show_week_numbers: false
 compact_header: true
 compact_height: true
 calendar_names:
@@ -59,7 +58,6 @@ colors:
 | `hide_times_for_calendars` | list | `[]` | Calendar entities whose start/end times should be hidden in schedule view |
 | `show_current_time_bar` | boolean | `false` | Show a red current-time indicator line in schedule view |
 | `default_dark_mode` | boolean | `false` | Start the card in dark mode on load (legacy alias: `dark_mode`) |
-| `show_week_numbers` | boolean | `false` | Show week numbers on the left side |
 | `max_events` | integer | `0` | Maximum number of events to load. Defaults to 0 which is interpreted as unlimited. Note client side performance may be impacted when set to 0. |
 | `enable_event_management` | boolean | `true` | Enable event creation features |
 | `readonly_calendars` | list | `[]` | Calendar entities that should not allow modifications |
