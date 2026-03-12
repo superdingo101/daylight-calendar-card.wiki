@@ -74,7 +74,11 @@ colors:
 | `event_font_colors` | map | `white` | Font color applied to each calendar. Defaults to white. |
 | `event_time_font_size` | int | `9` | Size, in px, of the event time font size. Applied to all views. |
 | `combine_calendars` | boolean | `false` | Option to combine identical events across multiple displayed calendars into a single, visually zebra-striped, group-managed event. |
+| `combine_style` | string | `bars` | Sets the style of `combine_calendars`. Valid options include `bars` (default), `stripes` (legacy), and `dots`. |
+| `combine_background` | string | `neutral` | Sets the background of a combined event when `combine_style` is set to `bars` or `dots`. Valid options include `neutral` (default), `primary`, or any valid hex color code. This is ignored when `combine_style` is set to `stripes`. |
 | `combine_calendars_width` | int | `12` | Customization of the visual striping width if `combine_calendars` is enabled. |
+| `hide_calendars` | boolean | `false` | Option to hide the calendars listed in the header. |
+| `hide_controls` | boolean | `false` | Option to hide the controls in the header. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
