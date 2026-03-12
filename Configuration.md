@@ -79,6 +79,7 @@ colors:
 | `combine_calendars_width` | int | `12` | Customization of the visual striping width if `combine_calendars` is enabled. |
 | `hide_calendars` | boolean | `false` | Option to hide the calendars listed in the header. |
 | `hide_controls` | boolean | `false` | Option to hide the controls in the header. |
+| `hide_dark_mode_toggle` | boolean | `false` | Option to hide the dark-mode control in the header. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
