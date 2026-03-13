@@ -80,6 +80,7 @@ colors:
 | `hide_calendars` | boolean | `false` | Option to hide the calendars listed in the header. |
 | `hide_controls` | boolean | `false` | Option to hide the controls in the header. |
 | `hide_dark_mode_toggle` | boolean | `false` | Option to hide the dark-mode control in the header. |
+| `show_all_events_month` | boolean | `false` | Option to show all events in the month view only. Overrides `compact_height` option. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
