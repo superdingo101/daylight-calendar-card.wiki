@@ -44,6 +44,7 @@ colors:
 | `calendar_names` | map | auto | Custom name map for each calendar entry |
 | `default_view` | string | `null` | Initial view mode on load: `'month'`, `'week-compact'`, or `'week-standard'` |
 | `header_color` | string | `'var(--primary-color)'` | Custom header background (solid color or gradient) |
+| `header_text_color` | string | See Description | Custom header text hex color. If not set, will default to `header_color`-aware contrasting color to ensure legibility. |
 | `first_day_of_week` | integer | `0` | First day of week (`0 = Sunday`, `1 = Monday`, etc.) |
 | `week_days` | list | `[0,1,2,3,4,5,6]` | Days to show in week views (`0=Sun`, `6=Sat`) |
 | `rolling_days_week_compact` | integer | `null` | Compact week view: show today + N days (alternative to `week_days`) |
