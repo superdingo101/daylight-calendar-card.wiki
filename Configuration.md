@@ -50,8 +50,8 @@ colors:
 | `rolling_days_week_compact` | integer | `null` | Compact week view: show today + N days (alternative to `week_days`) |
 | `rolling_days_schedule` | integer | `null` | Schedule view: show today + N days (alternative to `week_days`) |
 | `rolling_weeks` | integer | `null` | Show this week + N weeks in month view |
-| `week_start_hour` | integer | `8` | Start hour for week-standard view (`0-23`) |
-| `week_end_hour` | integer | `21` | End hour for week-standard view (`0-23`) |
+| `week_start_hour` | integer | `0` | Start hour for week-standard view (`0-23`) |
+| `week_end_hour` | integer | `23` | End hour for week-standard view (`0-23`) |
 | `height_scale` | float | `1.0` | Height scaling factor (`0.5-2.0`, affects schedule view) |
 | `compact_height` | boolean | `false` | Fit monthly/schedule views to available screen height without scrolling |
 | `compact_header` | boolean | `false` | Single-row header with inline badges |
