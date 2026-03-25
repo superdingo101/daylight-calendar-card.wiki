@@ -58,7 +58,7 @@ colors:
 | `hide_event_calendar_bubble` | boolean | `false` | Hide the calendar initial bubble shown inside events |
 | `hide_times_for_calendars` | list | `[]` | Calendar entities whose start/end times should be hidden in schedule view |
 | `show_current_time_bar` | boolean | `false` | Show a red current-time indicator line in schedule view |
-| `default_dark_mode` | boolean | `false` | Start the card in dark mode on load (legacy alias: `dark_mode`) |
+| `color_scheme` | string | `auto` | Adjust dark mode settings. Valid options are `auto` (default, matches browser/HA setting), `light`, and `dark`. The header dark-mode toggle can override this setting. |
 | `max_events` | integer | `0` | Maximum number of events to load. Defaults to 0 which is interpreted as unlimited. Note client side performance may be impacted when set to 0. |
 | `enable_event_management` | boolean | `true` | Enable event creation features |
 | `readonly_calendars` | list | `[]` | Calendar entities that should not allow modifications |
