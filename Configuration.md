@@ -52,6 +52,7 @@ colors:
 | `rolling_weeks` | integer | `null` | Show this week + N weeks in month view |
 | `week_start_hour` | integer | `0` | Start hour for week-standard view (`0-23`) |
 | `week_end_hour` | integer | `23` | End hour for week-standard view (`0-23`) |
+| `lock_schedule_hours` | Boolean | `false` | If true, schedule view will be locked to `week_start_hour` and `week_end_hour` even if events fall outside that time window. |
 | `height_scale` | float | `1.0` | Height scaling factor (`0.5-2.0`, affects schedule view) |
 | `compact_height` | boolean | `false` | Fit monthly/schedule views to available screen height without scrolling |
 | `compact_header` | boolean | `false` | Single-row header with inline badges |
