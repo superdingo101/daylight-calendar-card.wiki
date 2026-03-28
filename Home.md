@@ -21,5 +21,5 @@ Welcome to the Skylight Calendar Card documentation.
 
 ### Help & Maintenance
 - [Troubleshooting](Troubleshooting)
-- [Compatibility with Card Mod](Compatibility-with-Card-Mod)
+- [Compatibility with UIX (Card Mod)](Compatibility-with-Card-Mod)
 - [Development](Development)
