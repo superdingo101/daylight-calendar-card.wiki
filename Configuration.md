@@ -67,6 +67,7 @@ colors:
 | `language` | string | `en` | Language for strings |
 | `locale` | string | `en-US` | Optional locale; falls back to language/Home Assistant settings |
 | `background_transparent` | boolean | `false` | Set calendar background to transparent |
+| `background_opacity` | int | `0` | Background opacity. 0 is identical to `background_transparent: false`. 100 is identical to `background_transparent: true`. Works identically to background image when setting up HA dashboard for images. |
 | `background_image_url` | string | [] | Online URLs or HA local media path |
 | `background_image_size` | string | `cover` | Any valid css for background-size, incl: cover (default); contain; auto; 100% 100%; 120px auto |
 | `background_image_position` | string | `center` | Any valid background-position value, incl: center (default); top, bottom, left, right; top left, center right; 50% 25%; 20px 40px |
