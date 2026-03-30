@@ -1,10 +1,78 @@
 # Compatibility with Card Mod
 
-`skylight-calendar-card` has been refactored in v3.0.0 to support UIX.
+`skylight-calendar-card` has been refactored in v3.0.0 to support UIX natively.
 
 If you find something that is not exposed or modifiable in the way you would expect, please open an issue.
 
 Share your customizations:  [![Home Assistant Community Forum](https://img.shields.io/badge/Home%20Assistant-Community%20Forum-blue?logo=home-assistant&style=for-the-badge)](https://community.home-assistant.io/t/skylight-calendar-card-a-family-friendly-schedule-card/981221/17)  [![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-lightgrey?logo=github&style=for-the-badge)](https://github.com/superdingo101/skylight-calendar-card/discussions)
+
+## Example: Customize event display in Week mode
+
+<img width="322" height="250" alt="Image" src="https://github.com/user-attachments/assets/a43269b9-259c-4576-a0b6-b803cf3b6c19" />
+
+<img width="369" height="256" alt="Image" src="https://github.com/user-attachments/assets/633d9405-2b19-45a6-8e9f-15b3760291f0" />
+
+``` yaml
+type: custom:skylight-calendar-card
+title: Family Calendar
+entities:
+  - calendar.test1
+  - calendar.test2
+default_view: week-compact
+combine_calendars: true
+combine_style: stripes
+uix:
+  style: >
+    .week-compact-event {
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 10px !important;
+      /* Preserve --combine-left-offset so bars/dots still have room */
+      padding: 6px 6px 8px calc(6px + var(--combine-left-offset, 0px)) !important;
+      overflow: visible !important;
+      position: relative !important;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25) !important;
+      /* NO background-image override — let the card's inline style handle bars/stripes/dots */
+    }
+
+
+    /* White tint as an overlay, so it sits on top of bars/stripes/dots without
+    replacing them */
+
+    .week-compact-event::before {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 !important;
+      border-radius: 10px !important;
+      background: rgba(255,255,255,0.6) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+
+
+    .week-compact-event-title {
+      position: relative !important;
+      z-index: 1 !important;
+      order: 1 !important;
+      font-weight: 700 !important;
+      font-size: 1em !important;
+      text-align: center !important;
+      margin-bottom: 6px !important;
+      padding: 5px 10px !important;
+      background-color: rgba(0,0,0,0.18) !important;
+      border-radius: 6px !important;
+    }
+
+
+    .week-compact-event-time {
+      position: relative !important;
+      z-index: 1 !important;
+      order: 2 !important;
+      font-weight: 400 !important;
+      opacity: 1 !important;
+      padding: 0 4px !important;
+    }
+```
 
 ## Example: decrease header padding, modify header background to red
 
