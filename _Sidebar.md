@@ -11,7 +11,7 @@
 
 ## Support
 - [Troubleshooting](Troubleshooting)
-- [Compatibility with UIX (Card Mod)](Compatibility-with-Card-Mod)
+- [Compatibility with UIX (Card Mod)](Compatibility-with-UIX-(previously-Card-Mod))
 
 ## Project
 - [Development](Development)
