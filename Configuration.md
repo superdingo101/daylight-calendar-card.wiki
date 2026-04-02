@@ -86,6 +86,7 @@ colors:
 | `show_all_events_month` | boolean | `false` | Option to show all events in the month view only. Overrides `compact_height` option. |
 | `show_all_details_month` | boolean | 'false' | Option to show all event _details_ in month view. Effectively sets `show_all_events_month: true` which also override `compact_height` option. Styling for month view in this case is the _exact_ same as in the week view. |
 | `show_event_location` | boolean | `false` | Option to show the event location in the Week and Schedule views. |
+| `use_short_location` | boolean | `false` | Option to show a shortened event location in the Week and Schedule views. Basic logic shortens the name if possible, or returns entire name. |
 | `event_location_font_size` | int | `9` | Font size of displayed event location in Week and Schedule views. |
 | `event_calendar_friendly_name` | boolean | `false` | Option to show full calendar name instead of calendar icon. Overrides `hide_event_calendar_bubble` if true. |
 
