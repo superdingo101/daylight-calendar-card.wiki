@@ -90,6 +90,7 @@ colors:
 | `event_location_font_size` | int | `9` | Font size of displayed event location in Week and Schedule views. |
 | `event_calendar_friendly_name` | boolean | `false` | Option to show full calendar name instead of calendar icon. Overrides `hide_event_calendar_bubble` if true. |
 | `hide_calendar_names` | boolean | `false` | Option to remove the calendar names from the header buttons, and show the initial/icon only. |
+| `hide_year` | boolean | `false` | Remove the year from the date(s) in the header. The date minimum width shrinks with it. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
