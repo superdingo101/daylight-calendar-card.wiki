@@ -91,6 +91,7 @@ colors:
 | `event_calendar_friendly_name` | boolean | `false` | Option to show full calendar name instead of calendar icon. Overrides `hide_event_calendar_bubble` if true. |
 | `hide_calendar_names` | boolean | `false` | Option to remove the calendar names from the header buttons, and show the initial/icon only. |
 | `hide_year` | boolean | `false` | Remove the year from the date(s) in the header. The date minimum width shrinks with it. |
+| `event_title_prefix` | string | `None` | Provide an option to prefix event titles with calendar-identifying information so users can more easily see which calendar an event belongs to in compact/agenda/schedule views. Valid options are `none` (default), `badge_icon`, and `friendly_name`. |
 
 ## Full Width
 To get your calendar to appear full width, you have a few options.
