@@ -42,7 +42,7 @@ colors:
 | `title` | string | `'Family Calendar'` | Card title displayed in header |
 | `entities` | list | **Required** | List of calendar entity IDs |
 | `calendar_names` | map | auto | Custom name map for each calendar entry |
-| `default_view` | string | `null` | Initial view mode on load: `'month'`, `'week-compact'`, or `'week-standard'` |
+| `default_view` | string | `null` | Initial view mode on load: `'month'`, `'week-compact'`, `'week-standard'`, or `'agenda'`. |
 | `header_color` | string | `'var(--primary-color)'` | Custom header background (solid color or gradient) |
 | `header_text_color` | string | See Description | Custom header text hex color. If not set, will default to `header_color`-aware contrasting color to ensure legibility. |
 | `first_day_of_week` | integer | `0` | First day of week (`0 = Sunday`, `1 = Monday`, etc.) |
