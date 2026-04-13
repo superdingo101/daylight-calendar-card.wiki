@@ -121,6 +121,8 @@ colors:
 | `hide_dark_mode_toggle` | boolean | `false` | Hide dark mode toggle |
 | `hide_calendar_names` | boolean | `false` | Show icons only |
 | `hide_year` | boolean | `false` | Remove year from header |
+| `show_dashboard_nav_button` | boolean | `false` | An optional navigation button on the far-left of the header to let users jump to a configured Lovelace dashboard. |
+| `header_dashboard_path` | string | `null` | Lovelace dashboard (ex: /family-dashboard) used with `show_dashboard_nav_button`. |
 
 ---
 
