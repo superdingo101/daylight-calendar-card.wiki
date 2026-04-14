@@ -1,10 +1,14 @@
-# Compatibility with Card Mod
+# Compatibility with UIX (formerly Card Mod)
 
 `skylight-calendar-card` has been refactored in v3.0.0 to support UIX natively.
 
 If you find something that is not exposed or modifiable in the way you would expect, please open an issue.
 
 Share your customizations:  [![Home Assistant Community Forum](https://img.shields.io/badge/Home%20Assistant-Community%20Forum-blue?logo=home-assistant&style=for-the-badge)](https://community.home-assistant.io/t/skylight-calendar-card-a-family-friendly-schedule-card/981221/17)  [![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-lightgrey?logo=github&style=for-the-badge)](https://github.com/superdingo101/skylight-calendar-card/discussions)
+
+## Installation Instructions
+
+To install UIX, follow the instructions found here: https://uix.lf.technology/quick-start/
 
 ## Example: Customize event display in Week mode
 
@@ -74,7 +78,10 @@ uix:
     }
 ```
 
-## Example: decrease header padding, modify header background to red
+## Example: Move event time and title in agenda view onto the same row for maximum vertical space savings
+
+![Agenda Mod](https://github.com/user-attachments/assets/5a07a4cd-97a7-41fb-8248-b091a8afbf1a)
+
 
 ```yaml
 type: custom:skylight-calendar-card
@@ -82,10 +89,41 @@ entities:
   - calendar.test
 uix:
   style: |
-    div.calendar-container div.header { 
-      padding-top: 10px; 
-      padding-bottom: 10px; 
-      background: red; 
+    /* ── Agenda View: title + time on one row ── */
+    .agenda-event {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: baseline !important;
+      gap: 0 8px !important;
+      height: auto !important;      /* override the inline fixed height */
+      padding: 8px 64px 8px calc(12px + var(--combine-left-offset, 0px)) !important;
+    }
+
+    .agenda-event-title {
+      flex: 1 1 auto !important;
+      min-height: unset !important;
+      font-size: var(--event-bubble-font-size, 16px) !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .agenda-event-time {
+      flex: 0 0 auto !important;
+      min-height: unset !important;
+      margin-bottom: 0 !important;
+      font-size: var(--event-time-font-size, 10px) !important;
+      font-weight: 600 !important;
+      opacity: 0.9 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Location wraps to its own full-width row below */
+    .agenda-event-location {
+      flex: 0 0 100% !important;
+      min-height: unset !important;
     }
 ```
 
