@@ -10,11 +10,19 @@ Share your customizations:  [![Home Assistant Community Forum](https://img.shiel
 
 To install UIX, follow the instructions found here: https://uix.lf.technology/quick-start/
 
+
+***
+
+
 ## Example: Customize event display in Week mode
 
 <img width="322" height="250" alt="Image" src="https://github.com/user-attachments/assets/a43269b9-259c-4576-a0b6-b803cf3b6c19" />
 
 <img width="369" height="256" alt="Image" src="https://github.com/user-attachments/assets/633d9405-2b19-45a6-8e9f-15b3760291f0" />
+
+<details>
+
+<summary>YAML</summary>
 
 ``` yaml
 type: custom:skylight-calendar-card
@@ -78,10 +86,23 @@ uix:
     }
 ```
 
+</details>
+
+<br>
+
+
+***
+
+
 ## Example: Move event time and title in agenda view onto the same row for maximum vertical space savings
 
-![Agenda Mod](https://github.com/user-attachments/assets/5a07a4cd-97a7-41fb-8248-b091a8afbf1a)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5a07a4cd-97a7-41fb-8248-b091a8afbf1a" width="400" alt="Agenda View"/>
+</p>
 
+<details>
+
+<summary>YAML</summary>
 
 ```yaml
 type: custom:skylight-calendar-card
@@ -125,7 +146,24 @@ uix:
       flex: 0 0 100% !important;
       min-height: unset !important;
     }
+
+    .agenda-day-date {
+      font-size: 16px
+    }
+
+    .agenda-day-label {
+      margin-bottom: 2px;
+      padding-bottom: 2px;
+    }
 ```
+
+</details>
+
+<br>
+
+
+***
+
 
 ## Notes
 
