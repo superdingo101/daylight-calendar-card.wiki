@@ -96,7 +96,7 @@ colors:
 | `event_location_font_size` | integer | `9` | Location font size |
 | `hide_times_for_calendars` | list | `[]` | Hide times for calendars |
 | `show_current_time_bar` | boolean | `false` | Show current time indicator |
-| `event_styles` | map | `none` | See 
+| `event_styles` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_styles) |
 
 ---
 
