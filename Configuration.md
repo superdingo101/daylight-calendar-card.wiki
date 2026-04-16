@@ -96,6 +96,7 @@ colors:
 | `event_location_font_size` | integer | `9` | Location font size |
 | `hide_times_for_calendars` | list | `[]` | Hide times for calendars |
 | `show_current_time_bar` | boolean | `false` | Show current time indicator |
+| `event_styles` | map | `none` | See 
 
 ---
 
@@ -298,3 +299,84 @@ calendar_badge_icons:
 - Ideal: 128×128 px or higher
 - Keep subject centered (edges may be cropped)
 
+
+***
+
+
+## `event_styles`
+
+Example: Match all events on calendar.mike that have "game" in the title except those with "soccer" in the title.
+
+<img width="378" height="375" alt="image" src="https://github.com/user-attachments/assets/d22df70d-3245-4261-9610-392c5a299d63" />
+
+
+```
+event_styles:
+  - id: important
+    priority: 20
+    match:
+      and:
+        - title: game
+        - calendar: calendar.mike
+        - not:
+          - title: soccer
+    style:
+      background_color: "#8B0000"
+      event_font_color: "#5FFFFF"
+      event_font_size: 13
+      event_time_font_size: 13
+      event_location_font_size: 10
+      show_event_location: true
+      use_short_location: true
+      hide_time: false
+      hide_event_calendar_bubble: false
+      event_title_prefix: "badge"
+```
+
+### Field match keys
+* `title`
+* `summary` (alias of title)
+* `calendar` (matches either entity_id or calendar friendly name)
+* `location`
+* `description`
+* `all_day` (boolean-style matching)
+
+### Logical operators
+* `all`: every child condition must match
+* `and`: same behavior as all
+* `any`: at least one child condition must match
+* `not`: negates a condition (supports object or array forms)
+
+### String matching modes (for text fields)
+
+Default: substring (case-insensitive)
+* `exact:<text>`
+* `contains:<text>` or `substring:<text>`
+* `regex:<pattern>`
+* `/pattern/flags` regex literal format
+* Object form also works:
+  * `{ exact: "..." }`
+  * `{ substring: "..." }`
+  * `{ contains: "..." }`
+  * `{ regex: "..." }`
+
+### `all_day` value handling
+* Accepts boolean (`true` / `false`)
+* Also accepts `"true"` / `"false"` strings
+
+### Styling
+* `background_color`: "#8B0000"
+* `event_font_color`: "#FFFFFF"
+* `event_font_size`: 13
+* `event_time_font_size`: 10
+* `event_location_font_size`: 10
+* `show_event_location`: true
+* `use_short_location`: true
+* `hide_time`: false
+* `hide_event_calendar_bubble`: false
+* `event_title_prefix`: "badge"
+  * `event_title_prefix` options: badge, icon, friendly
+
+### Priority
+
+If multiple styles match, the one with the lowest priority value wins.
