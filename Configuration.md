@@ -149,6 +149,7 @@ colors:
 | `background_image_size` | string | `cover` | CSS background-size |
 | `background_image_position` | string | `center` | CSS position |
 | `background_image_repeat` | string | `no-repeat` | CSS repeat |
+| `day_styles` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#day_styles) |
 
 ---
 
@@ -380,3 +381,45 @@ Default: substring (case-insensitive)
 ### Priority
 
 If multiple styles match, the one with the lowest priority value wins.
+
+***
+
+## `day_styles`
+
+Conditionally highlight a day in all views.
+
+```
+day_styles:
+  - condition: today
+    background: "#0082f6"
+    background_opacity: 0.6
+    border_color: "#0082f6"
+    border_width: 5px
+  - condition: past
+    opacity: 0.45
+  - condition: has_event
+    calendar: calendar.holidays_in_united_states
+    background: "##bbf7d0"
+    background_opacity: 0.6
+  - condition: has_event
+    calendar: calendar.kid
+    title_match: first day
+    border_color: "#FF0000"
+    border_width: 5px
+```
+
+### `title_match`
+
+`title_match` is only used when condition: `has_event`.
+
+#### How it works
+For each day, the card:
+
+1. Finds events on that day.
+2. Filters to events matching calendar.
+3. If title_match is provided, it checks the event title (event.summary) using the same text matcher as other rules.
+
+* Plain string = case-insensitive substring match
+* exact:... = exact match
+* contains:... / substring:... = substring match
+* regex:... or /.../flags = regex match 
