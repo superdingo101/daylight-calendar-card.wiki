@@ -124,6 +124,7 @@ colors:
 | `hide_year` | boolean | `false` | Remove year from header |
 | `show_dashboard_nav_button` | boolean | `false` | An optional navigation button on the far-left of the header to let users jump to a configured Lovelace dashboard. |
 | `header_dashboard_path` | string | `null` | Lovelace dashboard (ex: /family-dashboard) used with `show_dashboard_nav_button`. |
+| `show_week_numbers_month` | boolean | `false` | Option to show ISO 8601 week numbers in month view. |
 
 ---
 
