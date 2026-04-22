@@ -16,6 +16,20 @@ view_mode: month
 - Click a day to create a new event on that date
 - Click an event to open details
 
+### Two-Week View
+
+While not a formal view selectable from the drop-down menu, a two-Week view can be created with the following options:
+
+```
+rolling_weeks: 1
+show_all_details_month: true
+```
+or
+```
+rolling_weeks: 1
+show_all_events_month: true
+```
+
 ### Week Compact View
 
 Each day appears as a column with stacked events.
