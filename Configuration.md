@@ -409,6 +409,10 @@ day_styles:
     title_match: first day
     border_color: "#FF0000"
     border_width: 5px
+  - condition: "!has_event"
+    calendar: calendar.work
+    background: "#22afaa"
+    background_opacity: 0.6
 ```
 
 ### `title_match`
