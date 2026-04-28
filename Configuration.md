@@ -81,6 +81,8 @@ colors:
 | `compact_height` | boolean | `false` | Fit to screen |
 | `compact_header` | boolean | `false` | Single-row header |
 | `max_events` | integer | `0` | 0 = unlimited |
+| `hide_empty_days` | boolean | `false` | Hide empty days in agenda view |
+| `agenda_compact_events` | boolean | `false` | Tighter event formatting in agenda view |
 
 ---
 
