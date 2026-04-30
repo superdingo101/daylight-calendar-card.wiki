@@ -112,6 +112,7 @@ colors:
 | `combine_style` | string | `bars` | `bars`, `dots`, `stripes` |
 | `combine_background` | string | `neutral` | Background style |
 | `combine_calendars_width` | integer | `12` | Stripe width |
+| `virtual_calendars` | map | `none` | See[below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
 
 ---
 
@@ -430,3 +431,23 @@ For each day, the card:
 * exact:... = exact match
 * contains:... / substring:... = substring match
 * regex:... or /.../flags = regex match 
+
+## `virtual_calendars`
+
+```yaml
+type: custom:skylight-calendar-card
+title: Family Calendar
+entities:
+  - calendar.rob
+  - calendar.suzie
+virtual_calendars:
+  - id: children
+    name: Kids
+    icon: mdi:human-child
+    color: "#7c3aed"
+    entities:
+        - calendar.rob
+        - calendar.suzie
+```
+
+Configurable by yaml only, `virtual_calendars` allows for the creation of a virtual calendar, visible only through this dashboard, that is displayed and acts as though it is a single calendar entity. Note that it _takes the place of_ the calendar entities referenced, it is not additive. It can be modified through other actions such as `event_styles`.
