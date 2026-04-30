@@ -112,7 +112,7 @@ colors:
 | `combine_style` | string | `bars` | `bars`, `dots`, `stripes` |
 | `combine_background` | string | `neutral` | Background style |
 | `combine_calendars_width` | integer | `12` | Stripe width |
-| `virtual_calendars` | map | `none` | See[below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
+| `virtual_calendars` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
 
 ---
 
