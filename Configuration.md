@@ -395,26 +395,65 @@ Conditionally highlight a day in all views.
 
 ```
 day_styles:
+  # Style current day only
   - condition: today
     background: "#0082f6"
     background_opacity: 0.6
     border_color: "#0082f6"
     border_width: 5px
+
+  # Days in the past
   - condition: past
     opacity: 0.45
+
+  # Any day with an event from a calendar
   - condition: has_event
     calendar: calendar.holidays_in_united_states
     background: "##bbf7d0"
     background_opacity: 0.6
+
+  # Title match with string matching
   - condition: has_event
     calendar: calendar.kid
     title_match: first day
     border_color: "#FF0000"
     border_width: 5px
+
+  # Negative works with has_event
   - condition: "!has_event"
     calendar: calendar.work
     background: "#22afaa"
     background_opacity: 0.6
+
+  # Saturday + Sunday (numeric form; 0=Sunday, 6=Saturday)
+  - condition: day_of_week
+    day_of_week: [0, 6]
+    background: "#1f2937"
+    background_opacity: 0.14
+    border_color: "#475569"
+    border_width: 1px
+
+  # Make weekdays slightly different for contrast
+  - condition: weekday
+    background: "#0f172a"
+    background_opacity: 0.04
+
+  # Make weekends slightly different for contrast
+  - condition: weekend
+    background: "#0f172a"
+    background_opacity: 0.04
+
+  # Day-based styling
+  - condition: day_of_week
+    day_of_week: [saturday, sunday]
+    background: "#1f2937"
+    background_opacity: 0.14
+
+  # And with a Spanish locale, localized tokens work too
+  - condition: day_of_week
+    day_of_week: [sábado, domingo]
+    background: "#1f2937"
+    background_opacity: 0.14
 ```
 
 ### `title_match`
