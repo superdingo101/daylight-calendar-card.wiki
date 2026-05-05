@@ -125,10 +125,12 @@ colors:
 | `hide_dark_mode_toggle` | boolean | `false` | Hide dark mode toggle |
 | `hide_calendar_names` | boolean | `false` | Show icons only |
 | `hide_year` | boolean | `false` | Remove year from header |
-| `show_dashboard_nav_button` | boolean | `false` | An optional navigation button on the far-left of the header to let users jump to a configured Lovelace dashboard. |
-| `header_dashboard_path` | string | `null` | Lovelace dashboard (ex: /family-dashboard) used with `show_dashboard_nav_button`. |
-| `show_week_numbers_month` | boolean | `false` | Option to show ISO 8601 week numbers in month view. |
+| `show_dashboard_nav_button` | boolean | `false` | An optional navigation button to a configured Lovelace dashboard. |
+| `header_dashboard_path` | string | `null` | Lovelace dashboard used with `show_dashboard_nav_button`. |
+| `show_week_numbers_month` | boolean | `false` | Show ISO 8601 week numbers in month view. |
 | `hide_badge_names ` | list | '[]' | List of badges to hide from the header. |
+| `header_weather_sensor` | entity | `null` | Home Assistant weather entity. Adds current weather to header, daily forecast to day headers. Built around pirateweather but will work with any weather integrations that provide similarly formatted data. |
+| `header_time_sensor` | entity | `null` | Home Assistant entity to display the current time in the header. |
 
 ---
 
@@ -254,6 +256,12 @@ header_color: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)'
 ```yaml
 header_color: 'var(--primary-color)'
 ```
+
+### `header_weather_sensor` 
+
+Home Assistant weather entity. Adds current weather to the header and daily forecast to day headers. Support was designed around the pirateweather integration but will work with any weather integration that provides similarly formatted data. 
+
+<img width="1245" height="162" alt="image" src="https://github.com/user-attachments/assets/84ad5af9-35ae-41a7-819f-33ad25bdbb58" />
 
 ---
 
