@@ -99,6 +99,11 @@ colors:
 | `hide_times_for_calendars` | list | `[]` | Hide times for calendars |
 | `show_current_time_bar` | boolean | `false` | Show current time indicator |
 | `event_styles` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_styles) |
+| `event_color_mode` | string | `none` | Changes event color styling. See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_color_mode` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_neutral_background` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_tint_opacity` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_color_bar_width` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
 
 ---
 
@@ -499,3 +504,29 @@ virtual_calendars:
 ```
 
 Configurable by yaml only, `virtual_calendars` allows for the creation of a virtual calendar, visible only through this dashboard, that is displayed and acts as though it is a single calendar entity. Note that it _takes the place of_ the calendar entities referenced, it is not additive. It can be modified through other actions such as `event_styles`.
+
+## `event_color_mode`
+The new feature is controlled primarily by event_color_mode, which supports three values:
+- `classic`: Existing behavior, the event background uses the calendar/event color.
+- `left-neutral`: Shows the calendar color as a left-side bar and uses a neutral event background.
+- `left-tint`: Shows the calendar color as a left-side bar and uses a tinted background derived from the calendar/event color.
+
+Invalid or missing event_color_mode values normalize back to classic. 
+
+### Related options
+`event_neutral_background`: used only with left-neutral; defaults to #F8F3E9. 
+
+`event_tint_opacity`: used only with left-tint; uses the same 0–100 direction as other opacity-style settings in this card, where 0 is fully opaque tint and 100 is fully transparent tint. It defaults to 80. 
+
+`event_color_bar_width`: controls the left color-bar width for split event modes. If it is not set, it falls back to combine_calendars_width; if neither is set, both default to 18. 
+
+### Rendering behavior
+For single-color events:
+
+`left-neutral` applies the neutral background and draws a left-side bar using the event/calendar color. 
+
+`left-tint` applies the computed tint background and draws the same left-side color bar. 
+
+`classic` keeps the original full event-color background behavior. 
+
+Combined-calendar events continue through the existing combined-event styling path rather than being overridden by these single-event split modes. 
