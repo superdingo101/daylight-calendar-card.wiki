@@ -1,5 +1,44 @@
 # Configuration
 
+Skylight Calendar Card supports both Home Assistant’s visual card editor and direct YAML configuration.
+
+## When to use the visual editor
+
+Use the visual editor for common configuration:
+
+- Select calendars
+- Choose the default view
+- Configure week/day display
+- Set calendar colors and display names
+- Configure header options
+- Configure event display options
+- Configure background image options
+- Enable or disable event management
+
+## When to use YAML
+
+Use YAML for advanced features that require nested rules, lists of objects, complex matching, or custom CSS.
+
+YAML-only / advanced YAML options include:
+
+| Feature | Option | Why YAML is required |
+|---|---|---|
+| Conditional event styling | `event_styles` | Uses nested match rules, priorities, regex, and per-rule style overrides |
+| Conditional day styling | `day_styles` | Uses ordered rules with conditions, calendar filters, title matching, backgrounds, borders, and opacity |
+| Virtual grouped calendars | `virtual_calendars` | Defines dashboard-only calendar groups from multiple source calendars |
+| Advanced styling | `uix` | Injects custom CSS selectors and style rules |
+
+## How to switch to YAML mode
+
+1. Edit your dashboard.
+2. Edit the Skylight Calendar Card.
+3. Open the three-dot menu.
+4. Choose **Show code editor**.
+5. Add the YAML option manually.
+6. Save.
+
+---
+
 ## Minimal Configuration
 
 ```yaml
@@ -48,129 +87,129 @@ colors:
 
 ## Core Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `title` | string | `'Family Calendar'` | Card title |
-| `entities` | list | **Required** | Calendar entity IDs |
-| `calendar_names` | map | auto | Friendly names |
-| `default_view` | string | `null` | `month`, `week-compact`, `week-standard`, `agenda` |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `title` | string | `'Family Calendar'` | ✅ Yes | Card title |
+| `entities` | list | **Required** | ✅ Yes | Calendar entity IDs |
+| `calendar_names` | map | auto | ✅ Yes | Friendly names |
+| `default_view` | string | `null` | ✅ Yes | `month`, `week-compact`, `week-standard`, `agenda` |
 
 ---
 
 ## Date & Time Behavior
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `first_day_of_week` | integer | `0` | 0 = Sunday |
-| `week_days` | list | `[0,1,2,3,4,5,6]` | Days shown in week views |
-| `rolling_days_week_compact` | integer | `null` | Show today + N days |
-| `rolling_days_schedule` | integer | `null` | Schedule rolling window |
-| `rolling_weeks` | integer | `null` | Show this week + N weeks |
-| `week_start_hour` | integer | `0` | Start hour |
-| `week_end_hour` | integer | `23` | End hour |
-| `lock_schedule_hours` | boolean | `false` | Lock schedule hours |
-| `use_24hr_schedule` | boolean | `false` | 24-hour format |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `first_day_of_week` | integer | `0` | ✅ Yes | 0 = Sunday |
+| `week_days` | list | `[0,1,2,3,4,5,6]` | ✅ Yes | Days shown in week views |
+| `rolling_days_week_compact` | integer | `null` | ✅ Yes | Show today + N days |
+| `rolling_days_schedule` | integer | `null` | ✅ Yes | Schedule rolling window |
+| `rolling_weeks` | integer | `null` | ✅ Yes | Show this week + N weeks |
+| `week_start_hour` | integer | `0` | ✅ Yes | Start hour |
+| `week_end_hour` | integer | `23` | ✅ Yes | End hour |
+| `lock_schedule_hours` | boolean | `false` | ✅ Yes | Lock schedule hours |
+| `use_24hr_schedule` | boolean | `false` | ✅ Yes | 24-hour format |
 
 ---
 
 ## Layout & Sizing
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `height_scale` | float | `1.0` | Schedule scaling |
-| `compact_height` | boolean | `false` | Fit to screen |
-| `compact_header` | boolean | `false` | Single-row header |
-| `max_events` | integer | `0` | 0 = unlimited |
-| `hide_empty_days` | boolean | `false` | Hide empty days in agenda view |
-| `agenda_compact_events` | boolean | `false` | Tighter event formatting in agenda view |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `height_scale` | float | `1.0` | ✅ Yes | Schedule scaling |
+| `compact_height` | boolean | `false` | ✅ Yes | Fit to screen |
+| `compact_header` | boolean | `false` | ✅ Yes | Single-row header |
+| `max_events` | integer | `0` | ✅ Yes | 0 = unlimited |
+| `hide_empty_days` | boolean | `false` | ✅ Yes | Hide empty days in agenda view |
+| `agenda_compact_events` | boolean | `false` | ✅ Yes | Tighter event formatting in agenda view |
 
 ---
 
 ## Event Display
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `hide_event_calendar_bubble` | boolean | `false` | Hide calendar icon |
-| `event_calendar_friendly_name` | boolean | `false` | Show full calendar name |
-| `event_title_prefix` | string | `none` | Prefix event titles |
-| `show_event_location` | boolean | `false` | Show location |
-| `use_short_location` | boolean | `false` | Shorten location |
-| `event_location_font_size` | integer | `9` | Location font size |
-| `hide_times_for_calendars` | list | `[]` | Hide times for calendars |
-| `show_current_time_bar` | boolean | `false` | Show current time indicator |
-| `event_styles` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_styles) |
-| `event_color_mode` | string | `none` | Changes event color styling. See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
-| `event_color_mode` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
-| `event_neutral_background` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
-| `event_tint_opacity` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
-| `event_color_bar_width` | string | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `hide_event_calendar_bubble` | boolean | `false` | ✅ Yes | Hide calendar icon |
+| `event_calendar_friendly_name` | boolean | `false` | ✅ Yes | Show full calendar name |
+| `event_title_prefix` | string | `none` | ✅ Yes | Prefix event titles |
+| `show_event_location` | boolean | `false` | ✅ Yes | Show location |
+| `use_short_location` | boolean | `false` | ✅ Yes | Shorten location |
+| `event_location_font_size` | integer | `9` | ✅ Yes | Location font size |
+| `hide_times_for_calendars` | list | `[]` | ✅ Yes | Hide times for calendars |
+| `show_current_time_bar` | boolean | `false` | ✅ Yes | Show current time indicator |
+| `event_styles` | map | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_styles) |
+| `event_color_mode` | string | `none` | 🧩 YAML only | Changes event color styling. See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_color_mode` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_neutral_background` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_tint_opacity` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `event_color_bar_width` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
 
 ---
 
 ## Calendar Behavior
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `enable_event_management` | boolean | `true` | Allow event editing |
-| `readonly_calendars` | list | `[]` | Disable editing for calendars |
-| `combine_calendars` | boolean | `false` | Merge duplicate events |
-| `combine_style` | string | `bars` | `bars`, `dots`, `stripes` |
-| `combine_background` | string | `neutral` | Background style |
-| `combine_calendars_width` | integer | `12` | Stripe width |
-| `virtual_calendars` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `enable_event_management` | boolean | `true` | ✅ Yes | Allow event editing |
+| `readonly_calendars` | list | `[]` | ✅ Yes | Disable editing for calendars |
+| `combine_calendars` | boolean | `false` | ✅ Yes | Merge duplicate events |
+| `combine_style` | string | `bars` | ✅ Yes | `bars`, `dots`, `stripes` |
+| `combine_background` | string | `neutral` | ✅ Yes | Background style |
+| `combine_calendars_width` | integer | `12` | ✅ Yes | Stripe width |
+| `virtual_calendars` | map | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
 
 ---
 
 ## Header & Controls
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `hide_calendars` | boolean | `false` | Hide calendar buttons |
-| `hide_controls` | boolean | `false` | Hide navigation controls |
-| `hide_dark_mode_toggle` | boolean | `false` | Hide dark mode toggle |
-| `hide_calendar_names` | boolean | `false` | Show icons only |
-| `hide_year` | boolean | `false` | Remove year from header |
-| `show_dashboard_nav_button` | boolean | `false` | An optional navigation button to a configured Lovelace dashboard. |
-| `header_dashboard_path` | string | `null` | Lovelace dashboard used with `show_dashboard_nav_button`. |
-| `show_week_numbers_month` | boolean | `false` | Show ISO 8601 week numbers in month view. |
-| `hide_badge_names ` | list | '[]' | List of badges to hide from the header. |
-| `header_weather_sensor` | entity | `null` | Home Assistant weather entity. Adds current weather to header, daily forecast to day headers. Built around pirateweather but will work with any weather integrations that provide similarly formatted data. |
-| `header_time_sensor` | entity | `null` | Home Assistant entity to display the current time in the header. |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `hide_calendars` | boolean | `false` | ✅ Yes | Hide calendar buttons |
+| `hide_controls` | boolean | `false` | ✅ Yes | Hide navigation controls |
+| `hide_dark_mode_toggle` | boolean | `false` | ✅ Yes | Hide dark mode toggle |
+| `hide_calendar_names` | boolean | `false` | ✅ Yes | Show icons only |
+| `hide_year` | boolean | `false` | ✅ Yes | Remove year from header |
+| `show_dashboard_nav_button` | boolean | `false` | ✅ Yes | An optional navigation button to a configured Lovelace dashboard. |
+| `header_dashboard_path` | string | `null` | ✅ Yes | Lovelace dashboard used with `show_dashboard_nav_button`. |
+| `show_week_numbers_month` | boolean | `false` | ✅ Yes | Show ISO 8601 week numbers in month view. |
+| `hide_badge_names ` | list | '[]' | ✅ Yes | List of badges to hide from the header. |
+| `header_weather_sensor` | entity | `null` | ✅ Yes | Adds current weather to header, daily forecast to day headers. |
+| `header_time_sensor` | entity | `null` | ✅ Yes | Display the current time in the header. |
 
 ---
 
 ## Appearance
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `color_scheme` | string | `auto` | `auto`, `light`, `dark` |
-| `colors` | map | auto | Per-calendar colors |
-| `event_font_size` | integer | `11` | Event text size |
-| `event_font_colors` | map | `white` | Per-calendar font colors |
-| `event_time_font_size` | integer | `9` | Time font size |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `color_scheme` | string | `auto` | ✅ Yes | `auto`, `light`, `dark` |
+| `colors` | map | auto | ✅ Yes | Per-calendar colors |
+| `event_font_size` | integer | `11` | ✅ Yes | Event text size |
+| `event_font_colors` | map | `white` | ✅ Yes | Per-calendar font colors |
+| `event_time_font_size` | integer | `9` | ✅ Yes | Time font size |
 
 ---
 
 ## Background & Media
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `background_transparent` | boolean | `false` | Transparent background |
-| `background_opacity` | integer | `0` | 0–100 opacity |
-| `background_image_url` | string | `[]` | Background image |
-| `background_image_size` | string | `cover` | CSS background-size |
-| `background_image_position` | string | `center` | CSS position |
-| `background_image_repeat` | string | `no-repeat` | CSS repeat |
-| `day_styles` | map | `none` | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#day_styles) |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `background_transparent` | boolean | `false` | ✅ Yes | Transparent background |
+| `background_opacity` | integer | `0` | ✅ Yes | 0–100 opacity |
+| `background_image_url` | string | `[]` | ✅ Yes | Background image |
+| `background_image_size` | string | `cover` | ✅ Yes | CSS background-size |
+| `background_image_position` | string | `center` | ✅ Yes | CSS position |
+| `background_image_repeat` | string | `no-repeat` | ✅ Yes | CSS repeat |
+| `day_styles` | map | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#day_styles) |
 
 ---
 
 ## Localization
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `language` | string | `en` | UI language |
-| `locale` | string | `en-US` | Regional formatting |
+| Option | Type | Default | Available in visual editor? | Description |
+|---|---:|---:|---|---|
+| `language` | string | `en` | ✅ Yes | UI language |
+| `locale` | string | `en-US` | ✅ Yes | Regional formatting |
 
 ---
 
@@ -324,6 +363,9 @@ calendar_badge_icons:
 
 ## `event_styles`
 
+> [!IMPORTANT]
+> This feature is configured in YAML only. It is supported by the card, but it does not appear in the visual editor.
+
 Example: Match all events on calendar.mike that have "game" in the title except those with "soccer" in the title.
 
 <img width="378" height="375" alt="image" src="https://github.com/user-attachments/assets/d22df70d-3245-4261-9610-392c5a299d63" />
@@ -403,6 +445,9 @@ If multiple styles match, the one with the lowest priority value wins.
 ***
 
 ## `day_styles`
+
+> [!IMPORTANT]
+> This feature is configured in YAML only. It is supported by the card, but it does not appear in the visual editor.
 
 Conditionally highlight a day in all views.
 
@@ -487,6 +532,9 @@ For each day, the card:
 
 ## `virtual_calendars`
 
+> [!IMPORTANT]
+> This feature is configured in YAML only. It is supported by the card, but it does not appear in the visual editor.
+
 ```yaml
 type: custom:skylight-calendar-card
 title: Family Calendar
@@ -503,9 +551,13 @@ virtual_calendars:
         - calendar.suzie
 ```
 
-Configurable by yaml only, `virtual_calendars` allows for the creation of a virtual calendar, visible only through this dashboard, that is displayed and acts as though it is a single calendar entity. Note that it _takes the place of_ the calendar entities referenced, it is not additive. It can be modified through other actions such as `event_styles`.
+`virtual_calendars` allows for the creation of a virtual calendar, visible only through this dashboard, that is displayed and acts as though it is a single calendar entity. Note that it _takes the place of_ the calendar entities referenced, it is not additive. It can be modified through other actions such as `event_styles`.
 
 ## `event_color_mode`
+
+> [!IMPORTANT]
+> This feature is configured in YAML only. It is supported by the card, but it does not appear in the visual editor.
+
 The new feature is controlled primarily by event_color_mode, which supports three values:
 - `classic`: Existing behavior, the event background uses the calendar/event color.
 - `left-neutral`: Shows the calendar color as a left-side bar and uses a neutral event background.
