@@ -15,3 +15,4 @@ Main distributable file:
 
 - Open issues for bugs/feature requests
 - Submit pull requests with clear descriptions
+- Scope pull requests to the smallest possible change to tackle one item at a time
