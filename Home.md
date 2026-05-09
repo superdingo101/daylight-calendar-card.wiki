@@ -1,6 +1,6 @@
-# Skylight Calendar Card Wiki
+# Daylight Calendar Card Wiki
 
-Welcome to the Skylight Calendar Card documentation.
+Welcome to the Daylight Calendar Card documentation.
 
 ## What this card does
 
