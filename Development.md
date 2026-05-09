@@ -3,13 +3,13 @@
 ## Local setup
 
 ```bash
-git clone https://github.com/superdingo101/skylight-calendar-card.git
-cd skylight-calendar-card
+git clone https://github.com/superdingo101/daylight-calendar-card.git
+cd daylight-calendar-card
 ```
 
 Main distributable file:
 
-- `skylight-calendar-card.js`
+- `daylight-calendar-card.js`
 
 ## Contributing
 
