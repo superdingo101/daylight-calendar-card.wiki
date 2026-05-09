@@ -1,6 +1,6 @@
 # Configuration
 
-Skylight Calendar Card supports both Home Assistant’s visual card editor and direct YAML configuration.
+Daylight Calendar Card supports both Home Assistant’s visual card editor and direct YAML configuration.
 
 ## When to use the visual editor
 
@@ -31,7 +31,7 @@ YAML-only / advanced YAML options include:
 ## How to switch to YAML mode
 
 1. Edit your dashboard.
-2. Edit the Skylight Calendar Card.
+2. Edit the Daylight Calendar Card.
 3. Open the three-dot menu.
 4. Choose **Show code editor**.
 5. Add the YAML option manually.
@@ -42,7 +42,7 @@ YAML-only / advanced YAML options include:
 ## Minimal Configuration
 
 ```yaml
-type: custom:skylight-calendar-card
+type: custom:daylight-calendar-card
 title: Family Calendar
 entities:
   - calendar.family
@@ -53,7 +53,7 @@ entities:
 ## Common Configuration Example
 
 ```yaml
-type: custom:skylight-calendar-card
+type: custom:daylight-calendar-card
 title: Family Calendar
 entities:
   - calendar.personal
