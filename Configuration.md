@@ -175,6 +175,7 @@ colors:
 | `hide_badge_names ` | list | '[]' | ✅ Yes | List of badges to hide from the header. |
 | `header_weather_sensor` | entity | `null` | ✅ Yes | Adds current weather to header, daily forecast to day headers. |
 | `header_time_sensor` | entity | `null` | ✅ Yes | Display the current time in the header. |
+| `calendar_person_entities` | map | `none` | ✅ Yes | Map user name/location/icon to calendar. |
 
 ---
 
@@ -582,3 +583,24 @@ For single-color events:
 `classic` keeps the original full event-color background behavior. 
 
 Combined-calendar events continue through the existing combined-event styling path rather than being overridden by these single-event split modes. 
+
+---
+
+## Header badge person state
+ 
+Link a calendar header badge to a Home Assistant `person` entity when you want the badge to show the person state, such as `Home`, `Away`, or the current zone/location, under the calendar badge name. If the person entity has an `entity_picture` and no calendar badge icon is configured, the badge uses that picture and enlarges the icon/photo area.
+
+Note that a badge icon takes precedence over the entity picture.
+ 
+```yaml
+type: custom:daylight-calendar-card
+entities:
+- calendar.ian
+- calendar.anne_marie
+calendar_names:
+  calendar.ian: Ian
+  calendar.anne_marie: Anne-Marie
+calendar_person_entities:
+  calendar.ian: person.ian
+  calendar.anne_marie: person.anne_marie
+```
