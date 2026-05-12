@@ -176,6 +176,9 @@ colors:
 | `header_weather_sensor` | entity | `null` | ✅ Yes | Adds current weather to header, daily forecast to day headers. |
 | `header_time_sensor` | entity | `null` | ✅ Yes | Display the current time in the header. |
 | `calendar_person_entities` | map | `none` | ✅ Yes | Map user name/location/icon to calendar. |
+| `hide_add_event_button` | boolean | `false` | ✅ Yes | Hide "add event" button from header. | 
+| `hide_view_selector` | boolean | `false` | ✅ Yes | Hide view selection button from header. |
+| `show_header_controls` | boolean | `false` | ✅ Yes | Hide next/previous period controls from header. |
 
 ---
 
