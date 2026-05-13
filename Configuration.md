@@ -143,6 +143,7 @@ colors:
 | `event_neutral_background` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
 | `event_tint_opacity` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
 | `event_color_bar_width` | string | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#event_color_mode) |
+| `past_event_mode` | string | `none` | ✅ Yes | Styling for complete events. Options are `none`, `hide`, and `muted`. |
 
 ---
 
