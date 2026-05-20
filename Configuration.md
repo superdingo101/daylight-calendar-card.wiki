@@ -25,6 +25,7 @@ YAML-only / advanced YAML options include:
 |---|---|---|
 | Conditional event styling | `event_styles` | Uses nested match rules, priorities, regex, and per-rule style overrides |
 | Conditional day styling | `day_styles` | Uses ordered rules with conditions, calendar filters, title matching, backgrounds, borders, and opacity |
+| Conditional day badges | `day_badges` | Uses ordered rules with conditions, calendar filters, title matching, backgrounds, borders, and opacity |
 | Virtual grouped calendars | `virtual_calendars` | Defines dashboard-only calendar groups from multiple source calendars |
 | Advanced styling | `uix` | Injects custom CSS selectors and style rules |
 
@@ -173,13 +174,14 @@ colors:
 | `show_dashboard_nav_button` | boolean | `false` | ✅ Yes | An optional navigation button to a configured Lovelace dashboard. |
 | `header_dashboard_path` | string | `null` | ✅ Yes | Lovelace dashboard used with `show_dashboard_nav_button`. |
 | `show_week_numbers_month` | boolean | `false` | ✅ Yes | Show ISO 8601 week numbers in month view. |
-| `hide_badge_names ` | list | '[]' | ✅ Yes | List of badges to hide from the header. |
+| `hide_badge_names ` | list | `[]` | ✅ Yes | List of badges to hide from the header. |
 | `header_weather_sensor` | entity | `null` | ✅ Yes | Adds current weather to header, daily forecast to day headers. |
 | `header_time_sensor` | entity | `null` | ✅ Yes | Display the current time in the header. |
 | `calendar_person_entities` | map | `none` | ✅ Yes | Map user name/location/icon to calendar. |
 | `hide_add_event_button` | boolean | `false` | ✅ Yes | Hide "add event" button from header. | 
 | `hide_view_selector` | boolean | `false` | ✅ Yes | Hide view selection button from header. |
 | `show_header_controls` | boolean | `false` | ✅ Yes | Hide next/previous period controls from header. |
+| `day_badges` | map | `[]` | ✅ Yes | Add custom badges to day header based on event matching rulesets. |
 
 ---
 
@@ -587,6 +589,110 @@ For single-color events:
 `classic` keeps the original full event-color background behavior. 
 
 Combined-calendar events continue through the existing combined-event styling path rather than being overridden by these single-event split modes. 
+
+---
+
+## `day_badges`
+
+> [!IMPORTANT]
+> This feature is configured in YAML only. It is supported by the card, but it does not appear in the visual editor.
+
+Render small circular badges in day headers when events on that day match configured conditions.
+
+Supported views:
+- `month`
+- `week-compact`
+- `week-standard`
+
+Not currently rendered in:
+- `agenda`
+
+Badges are rendered in the day header area (top-right), in a compact horizontal row.
+
+### Basic text badge example
+
+```yaml
+day_badges:
+  - conditions:
+      title_contains: Ballet
+    text: PL
+    background_color: "#ff4b2b"
+    color: "#000000"
+```
+
+### Icon badge example
+
+```yaml
+day_badges:
+  - conditions:
+      title_contains: Ballet
+    icon: mdi:shoe-ballet
+    background_color: "#ff4b2b"
+    color: "#000000"
+```
+
+### Multiple badge rules example
+
+If both rules match events on the same day, both badges render in that day’s header.
+
+```yaml
+day_badges:
+  - conditions:
+      calendar: calendar.school
+      title: contains:practice
+    text: PR
+    background_color: "#3b82f6"
+    color: "#ffffff"
+
+  - conditions:
+      title_contains: dentist
+    icon: mdi:tooth-outline
+    background_color: "#f59e0b"
+    color: "#111827"
+```
+
+### Fields
+Each `day_badges` item supports:
+* `conditions` (object, required): Event-matching conditions for deciding whether the badge appears on a day.
+* `text` (string, optional): Badge text content.
+* `icon` (string, optional): Home Assistant icon name (for example mdi:shoe-ballet).
+* `background_color` (string, optional): Badge background color (any valid CSS color).
+* `color` (string, optional): Badge text/icon color (any valid CSS color).
+* `size` (number|string, optional): Badge size.
+  * Number values are treated as pixels (example: 30 → 30px)
+  * String values accept CSS size units (example: "28px", "1.8rem", "95%")
+* `font_size` (number|string, optional): Badge text/icon font size.
+  * Number values are treated as pixels
+  * String values accept CSS size units
+
+### Condition Keys
+
+`day_badges.conditions` uses the same practical event condition matching style used elsewhere in the card.
+
+Common keys:
+* `title`
+* `summary` (alias of title)
+* `calendar` (entity ID or calendar display name)
+* `location`
+* `description`
+* `all_day`
+
+Logical operators:
+* `all` / `and`
+* `any`
+* `not`
+
+String matching modes:
+* plain string (case-insensitive substring)
+* `exact:<text>`
+* `contains:<text>` / `substring:<text>`
+* `regex:<pattern>`
+* regex literal form: `/pattern/flags`
+* object forms like:
+  * `{ exact: "..." }`
+  * `{ contains: "..." }`
+  * `{ substring: "..." }`
+  * `{ regex: "..." }`
 
 ---
 
