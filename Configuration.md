@@ -120,7 +120,6 @@ colors:
 | `height_scale` | float | `1.0` | ✅ Yes | Schedule scaling |
 | `compact_height` | boolean | `false` | ✅ Yes | Fit to screen |
 | `compact_header` | boolean | `false` | ✅ Yes | Single-row header |
-| `max_events` | integer | `0` | ✅ Yes | 0 = unlimited |
 | `hide_empty_days` | boolean | `false` | ✅ Yes | Hide empty days in agenda view |
 | `agenda_compact_events` | boolean | `false` | ✅ Yes | Tighter event formatting in agenda view |
 
