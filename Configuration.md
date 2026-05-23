@@ -462,6 +462,7 @@ Conditionally highlight a day in all views.
 day_styles:
   # Style current day only
   - condition: today
+    priority: 10
     background: "#0082f6"
     background_opacity: 0.6
     border_color: "#0082f6"
@@ -469,10 +470,12 @@ day_styles:
 
   # Days in the past
   - condition: past
+    priority: 100
     opacity: 0.45
 
   # Any day with an event from a calendar
   - condition: has_event
+    priority: 30
     calendar: calendar.holidays_in_united_states
     background: "##bbf7d0"
     background_opacity: 0.6
@@ -486,6 +489,7 @@ day_styles:
 
   # Negative works with has_event
   - condition: "!has_event"
+    priority: 50
     calendar: calendar.work
     background: "#22afaa"
     background_opacity: 0.6
@@ -536,6 +540,13 @@ For each day, the card:
 * exact:... = exact match
 * contains:... / substring:... = substring match
 * regex:... or /.../flags = regex match 
+
+### Priority
+
+Higher number = higher priority.
+
+`priority` is compared numerically, and the rule with the greater value wins.
+If two rules have the same `priority`, the earlier rule in the config list wins (lower index tie-break).
 
 ## `virtual_calendars`
 
