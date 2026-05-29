@@ -158,6 +158,8 @@ colors:
 | `combine_background` | string | `neutral` | ✅ Yes | Background style |
 | `combine_calendars_width` | integer | `12` | ✅ Yes | Stripe width |
 | `virtual_calendars` | map | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#virtual_calendars) |
+| `default_hidden_calendars` | list | `[]` | ✅ Yes | Load mapped calendars as hidden by default. |
+| `default_calendar_visibility` | map | `none` | ✅ Yes | Set calendars to default `show` or `hide`. |
 
 ---
 
@@ -723,4 +725,30 @@ calendar_names:
 calendar_person_entities:
   calendar.ian: person.ian
   calendar.anne_marie: person.anne_marie
+```
+
+---
+
+## Default calendar visibility
+
+If you have calendars that should usually stay hidden, set their default state in YAML. Users can still toggle the calendar badges in the card, and those choices are saved in the browser until preferences are cleared.
+
+```yaml
+type: custom:daylight-calendar-card
+title: Family Calendar
+entities:
+  - calendar.family
+  - calendar.work
+  - calendar.school
+default_hidden_calendars:
+  - calendar.work
+```
+
+You can also configure each calendar explicitly with `default_calendar_visibility`:
+
+```yaml
+default_calendar_visibility:
+  calendar.family: show
+  calendar.work: hide
+  calendar.school: show
 ```
