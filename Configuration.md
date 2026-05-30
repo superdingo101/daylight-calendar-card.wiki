@@ -401,6 +401,15 @@ event_styles:
       hide_event_calendar_bubble: false
       event_title_prefix: "badge"
 ```
+```yaml
+  event_styles:
+    - id: custom-past-muted
+      match:
+        past: true
+      style:
+        opacity: 0.35
+        filter: grayscale(80%)
+```
 
 ### Field match keys
 * `title`
