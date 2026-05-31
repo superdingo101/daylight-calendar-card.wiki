@@ -454,6 +454,27 @@ Default: substring (case-insensitive)
 * `hide_event_calendar_bubble`: false
 * `event_title_prefix`: "badge"
   * `event_title_prefix` options: badge, icon, friendly
+  * `icon`: Optional Home Assistant MDI icon to show on matching events, for example `mdi:basketball`
+  * `icon_color`: Optional icon color
+  * `icon_size`: Optional icon size, such as `16px`, `1.2em`, or `18`
+  * `icon_position`: Optional icon placement. Supported values:
+    * `before_title` (default)
+    * `corner`
+
+Example: Add an icon to matching events.
+
+```yaml
+    event_styles:
+      - id: basketball-practice
+        priority: 20
+        match:
+          title: practice
+        style:
+          icon: mdi:basketball
+          icon_color: orange
+          icon_size: 16px
+          icon_position: before_title
+```
 
 ### Priority
 
