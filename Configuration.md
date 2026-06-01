@@ -209,6 +209,8 @@ colors:
 | `background_image_position` | string | `center` | ✅ Yes | CSS position |
 | `background_image_repeat` | string | `no-repeat` | ✅ Yes | CSS repeat |
 | `day_styles` | map | `none` | 🧩 YAML only | See [below](https://github.com/superdingo101/skylight-calendar-card/wiki/Configuration#day_styles) |
+| `today_style` | map | `none` | 🧩 YAML only | Shortcut for `day_styles` implementation for `condition: today` |
+| `today_background_color` | string | `[]` | ✅ Yes | Shortcut to set background color for today. |
 
 ---
 
