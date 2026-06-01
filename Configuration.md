@@ -581,6 +581,30 @@ Higher number = higher priority.
 `priority` is compared numerically, and the rule with the greater value wins.
 If two rules have the same `priority`, the earlier rule in the config list wins (lower index tie-break).
 
+## Styling today's date
+
+For simple today styling, use `today_background_color`. Internally this is treated like a `day_styles` rule with `condition: today` and the default priority `0`, so explicit higher-priority `day_styles` rules can override it.
+
+```yaml
+type: custom:daylight-calendar-card
+entities:
+  - calendar.family
+today_background_color: var(--primary-color)
+```
+
+For more control, use `today_style` with the same supported style fields as a `day_styles` style block, such as `background_color`, `background_opacity`, `opacity`, `border_color`, and `border_width`. If both today options are configured, `today_style` takes precedence over `today_background_color` for overlapping fields.
+
+```yaml
+type: custom:daylight-calendar-card
+entities:
+  - calendar.family
+today_style:
+  background_color: '#ff0000'
+  background_opacity: 0.35
+  border_color: '#ffffff'
+  border_width: 2
+```
+
 ## `virtual_calendars`
 
 > [!IMPORTANT]
