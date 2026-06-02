@@ -2,6 +2,19 @@
 
 Daylight Calendar Card supports both Home Assistant’s visual card editor and direct YAML configuration.
 
+> [!IMPORTANT]
+> Updated but new features are missing?
+>
+> After the rename, make sure Home Assistant is loading:
+> 
+> `/hacsfiles/daylight-calendar-card/skylight-calendar-card.js`
+> 
+> Remove this old resource if present:
+> 
+> `/hacsfiles/skylight-calendar-card/skylight-calendar-card.js`
+>
+> Existing dashboards using `custom:skylight-calendar-card` still work, but new configs should use `custom:daylight-calendar-card`.
+
 ## When to use the visual editor
 
 Use the visual editor for common configuration:
