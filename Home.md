@@ -2,6 +2,19 @@
 
 Welcome to the Daylight Calendar Card documentation.
 
+> [!IMPORTANT]
+> Updated but new features are missing?
+>
+> After the rename, make sure Home Assistant is loading:
+> 
+> `/hacsfiles/daylight-calendar-card/skylight-calendar-card.js`
+> 
+> Remove this old resource if present:
+> 
+> `/hacsfiles/skylight-calendar-card/skylight-calendar-card.js`
+>
+> Existing dashboards using `custom:skylight-calendar-card` still work, but new configs should use `custom:daylight-calendar-card`.
+
 ## What this card does
 
 - Displays one or more Home Assistant calendars in a polished family-calendar layout
