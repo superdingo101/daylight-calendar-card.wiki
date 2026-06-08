@@ -1,5 +1,10 @@
 # Compatibility with UIX (formerly Card Mod)
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 `daylight-calendar-card` has been refactored in v3.0.0 to support UIX natively.
 
 If you find something that is not exposed or modifiable in the way you would expect, please open an issue.
