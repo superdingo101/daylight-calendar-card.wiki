@@ -1,5 +1,10 @@
 # Event Management
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 ## Enable event management
 
 ```yaml
