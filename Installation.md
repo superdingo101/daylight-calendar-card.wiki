@@ -1,5 +1,10 @@
 # Installation
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 ## HACS (Recommended)
 
 1. Make sure [HACS](https://hacs.xyz/) is installed
