@@ -1,5 +1,10 @@
 # Development
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 ## Local setup
 
 ```bash
