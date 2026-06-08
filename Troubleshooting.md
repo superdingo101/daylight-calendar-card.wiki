@@ -1,5 +1,10 @@
 # Troubleshooting
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 ## Events are not showing
 
 1. Confirm entity IDs are correct
