@@ -1,5 +1,10 @@
 # Views & Navigation
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 ## Features in detail: view modes
 
 The card supports three view modes that can be switched using header controls.
