@@ -1,8 +1,13 @@
 # Daylight Calendar Card Wiki
 
+> [!IMPORTANT]
+> Documentation has been moved to [daylightcalendar.com](https://docs.daylightcalendar.com)
+>
+> This wiki will no longer be kept up to date and will be retired soon.
+
 Welcome to the Daylight Calendar Card documentation.
 
-> [!IMPORTANT]
+> [!NOTE]
 > Updated but new features are missing?
 >
 > After the rename, make sure Home Assistant is loading:
